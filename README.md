@@ -34,3 +34,33 @@ The Jenkins pipeline automates the deployment process by fetching application co
 | AWS CLI | AWS resource management |
 | Linux | Server administration |
 | YAML | Kubernetes configuration and manifests |
+## Architecture
+
+The project uses Jenkins hosted on an AWS EC2 instance to automate the deployment of a microservices application to an Amazon EKS cluster.
+
+The Jenkins server retrieves the source code from GitHub, executes the pipeline, and deploys the Kubernetes manifests to the EKS cluster.
+
+### Architecture Flow
+
+Developer
+    |
+    v
+GitHub Repository
+    |
+    v
+GitHub Webhook
+    |
+    v
+Jenkins on EC2
+    |
+    v
+Jenkins Pipeline
+    |
+    v
+Amazon EKS Cluster
+    |
+    v
+Kubernetes Deployments
+    |
+    v
+Microservices Application
