@@ -40,24 +40,18 @@ The project uses Jenkins hosted on an AWS EC2 instance to automate the deploymen
 
 The Jenkins server retrieves the source code from GitHub, executes the pipeline, and deploys the Kubernetes manifests to the EKS cluster.
 
-### Architecture Flow
-
-Developer
-    |
-    v
-GitHub Repository
-    |
-    v
-GitHub Webhook
-    |
-    v
-Jenkins on EC2
-    |
-    v
-Jenkins Pipeline
-    |
-    v
-Amazon EKS Cluster
+```mermaid
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[GitHub Webhook]
+    C --> D[Jenkins Server on EC2]
+    D --> E[Jenkins Multibranch Pipeline]
+    E --> F[Amazon EKS Cluster]
+    F --> G[Kubernetes Deployments]
+    G --> H[10 Microservices]
+    H --> I[Kubernetes Services]
+    I --> J[Application Access]
+```
     |
     v
 Kubernetes Deployments
