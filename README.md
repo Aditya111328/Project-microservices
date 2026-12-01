@@ -123,3 +123,48 @@ The Jenkins pipeline consists of the following stages:
 ![Jenkins Pipeline](jenkins-pipeline.png)
 
 *Jenkins pipeline showing the successful execution of the Checkout SCM, Deploy to Kubernetes, and Verify Deployment stages.*
+## CI/CD Pipeline Workflow
+
+The deployment process follows this workflow:
+
+1. The source code is stored in GitHub.
+2. Jenkins connects to the GitHub repository.
+3. Jenkins executes the pipeline.
+4. The pipeline deploys the Kubernetes manifests to Amazon EKS.
+5. Jenkins verifies the deployment by checking Kubernetes services.
+
+This automation makes the deployment process repeatable and reduces manual intervention.
+## Kubernetes Deployment
+
+The microservices application was deployed to the Amazon EKS cluster using Kubernetes deployment manifests.
+
+Jenkins executed the deployment stage to apply the Kubernetes configuration files to the cluster.
+
+The application resources were deployed in the `webapps` namespace.
+
+### Deployment Process
+
+- Kubernetes manifests were used to define the application deployment.
+- Jenkins executed the deployment pipeline.
+- The manifests were applied to the Amazon EKS cluster.
+- Kubernetes services were checked to verify the deployment.
+
+### Kubernetes Namespace
+
+The application was deployed in the following namespace:
+
+`webapps`
+
+The namespace helps organize and manage the application resources within the Kubernetes cluster.
+## What I Learned
+
+Through this project, I gained hands-on experience with:
+
+- Deploying and managing applications using Amazon EKS.
+- Understanding Kubernetes clusters, worker nodes, and namespaces.
+- Configuring Jenkins for CI/CD automation.
+- Integrating GitHub with Jenkins using webhooks.
+- Working with Jenkins Multibranch Pipelines.
+- Deploying Kubernetes manifests through Jenkins.
+- Using AWS CLI, kubectl, and eksctl for infrastructure and cluster management.
+- Understanding the workflow of automated application deployment.
