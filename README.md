@@ -79,3 +79,47 @@ Kubernetes Deployments
     |
     v
 Microservices Application
+## Node Group Configuration
+
+A managed node group was created to provide worker nodes for the Amazon EKS cluster.
+
+The worker nodes are responsible for running the Kubernetes workloads and hosting the deployed microservices.
+
+The node group was configured using Amazon EC2 instances of type `t3.medium`.
+
+### Node Group Configuration
+
+- Instance type: `t3.medium`
+- Desired capacity: 3 nodes
+- Minimum capacity: 2 nodes
+- Maximum capacity: 4 nodes
+- Node volume: 20 GB
+
+![EKS Node Group](node-group.png)
+
+*Managed node group showing its Active status in Amazon EKS.*
+## Jenkins Setup
+
+Jenkins was configured on the AWS EC2 instance to automate the deployment process.
+
+The Jenkins server acts as the CI/CD controller, connecting the GitHub repository with the Amazon EKS cluster.
+
+### Jenkins Configuration
+
+- Jenkins hosted on an AWS EC2 instance
+- GitHub integration for source code management
+- Multibranch Pipeline configuration
+- Kubernetes integration using `kubectl`
+- Pipeline execution for application deployment
+
+### Jenkins Pipeline
+
+The Jenkins pipeline consists of the following stages:
+
+1. **Checkout SCM** – Retrieves the source code from the GitHub repository.
+2. **Deploy to Kubernetes** – Applies the Kubernetes deployment manifests to the EKS cluster.
+3. **Verify Deployment** – Checks the Kubernetes services deployed in the `webapps` namespace.
+
+![Jenkins Pipeline](jenkins-pipeline.png)
+
+*Jenkins pipeline showing the successful execution of the Checkout SCM, Deploy to Kubernetes, and Verify Deployment stages.*
