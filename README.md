@@ -158,6 +158,9 @@ The application was deployed in the following namespace:
 The namespace helps organize and manage the application resources within the Kubernetes cluster.
 ## What I Learned
 
+## Project Overview Screenshot
+
+![Project Overview](project-overview.png)
 Through this project, I gained hands-on experience with:
 
 - Deploying and managing applications using Amazon EKS.
