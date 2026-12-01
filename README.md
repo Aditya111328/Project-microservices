@@ -52,6 +52,27 @@ flowchart TD
     H --> I[Kubernetes Services]
     I --> J[Application Access]
 ```
+## AWS Infrastructure Setup
+
+AWS infrastructure was configured to support the Jenkins CI/CD pipeline and Kubernetes deployment.
+
+An EC2 instance was used as the Jenkins server to manage the deployment pipeline and interact with the Amazon EKS cluster.
+
+### Jenkins Server
+
+An AWS EC2 instance was configured to host Jenkins and the required DevOps tools for the deployment process.
+
+The Jenkins server served as the automation controller responsible for executing the pipeline and deploying the application to Kubernetes.
+
+### Amazon EKS Cluster
+
+Amazon EKS was used as the managed Kubernetes platform for running the microservices application.
+
+The cluster was created in the Mumbai AWS Region (`ap-south-1`).
+
+![Amazon EKS Cluster](eks-cluster.png)
+
+*Amazon EKS cluster showing the cluster status as Active.*
     |
     v
 Kubernetes Deployments
